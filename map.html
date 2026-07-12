@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🗺️ Harita | Venedik 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>🗺️ HARİTA</h1>
+      <p class="dates">Venedik'teki Tüm Önemli Noktalar</p>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a href="index.html">🏠 Ana Sayfa</a>
+    <a href="itinerary.html">📅 Plan</a>
+    <a href="places.html">🍽️ Mekanlar</a>
+    <a href="map.html" class="active">🗺️ Harita</a>
+    <a href="budget.html">💰 Bütçe</a>
+    <a href="packing.html">🎒 Bavul</a>
+    <a href="tips.html">💡 İpuçları</a>
+  </nav>
+
+  <main class="container">
+    <div class="places-header">
+      <button class="filter-btn active" data-filter="all">🗺️ Tümü</button>
+      <button class="filter-btn" data-filter="biennale">🎨 Biennale</button>
+      <button class="filter-btn" data-filter="attraction">🏛️ Gezilecek</button>
+      <button class="filter-btn" data-filter="restaurant">🍽️ Yemek</button>
+      <button class="filter-btn" data-filter="transport">🚤 Ulaşım</button>
+    </div>
+    <div id="map"></div>
+    <p style="color: var(--text-dim); font-size: 0.8rem; text-align: center;">Haritada işaretçilere tıklayarak detayları görebilirsiniz.</p>
+  </main>
+
+  <footer>
+    <p>🇮🇹 Venedik 2026 | 15-19 Temmuz</p>
+  </footer>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([45.4408, 12.3155], 14);
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://carto.com/">CARTO</a>',
+      maxZoom: 19
+    }).addTo(map);
+
+    const markers = [
+      { name: "Giardini della Biennale", lat: 45.4280, lng: 12.3500, type: "biennale", desc: "🎨 Biennale ana mekanı — 30+ ulusal pavyon" },
+      { name: "Arsenale", lat: 45.4370, lng: 12.3530, type: "biennale", desc: "🎨 Biennale'nin dev sergi alanı — 300+ sanatçı" },
+      { name: "San Marco Meydanı", lat: 45.4340, lng: 12.3380, type: "attraction", desc: "🏛️ Bazilika, Campanile, Palazzo Ducale" },
+      { name: "Rialto Köprüsü", lat: 45.4380, lng: 12.3360, type: "attraction", desc: "🌉 Büyük Kanal'ın en ünlü köprüsü" },
+      { name: "Ponte dell'Accademia", lat: 45.4310, lng: 12.3300, type: "attraction", desc: "🌅 Gün batımı manzarası için en iyi nokta" },
+      { name: "San Giorgio Maggiore", lat: 45.4280, lng: 12.3430, type: "attraction", desc: "⛪ Panoramik şehir manzarası, campanile" },
+      { name: "Cantine Schiavi", lat: 45.4310, lng: 12.3230, type: "restaurant", desc: "🍷 Klasik cicchetti bar — Dorsoduro" },
+      { name: "Osteria al Squero", lat: 45.4300, lng: 12.3210, type: "restaurant", desc: "🥪 Gondol atölyesi manzaralı cicchetti" },
+      { name: "Antiche Carampane", lat: 45.4370, lng: 12.3310, type: "restaurant", desc: "🍝 Geleneksel Venedik mutfağı" },
+      { name: "Fanal del Codega", lat: 45.4330, lng: 12.3400, type: "restaurant", desc: "🍝 Deniz mahsullü makarna, 4.8 puan" },
+      { name: "Marco Polo Havalimanı", lat: 45.5050, lng: 12.3450, type: "transport", desc: "✈️ VCE — Alilaguna ile şehir merkezine" },
+      { name: "Piazzale Roma", lat: 45.4390, lng: 12.3180, type: "transport", desc: "🚌 Karayolu ile şehre giriş noktası" },
+      { name: "Santa Lucia Tren İstasyonu", lat: 45.4410, lng: 12.3210, type: "transport", desc: "🚄 Ana tren istasyonu" },
+      { name: "Murano", lat: 45.4580, lng: 12.3520, type: "attraction", desc: "🔮 Cam adası — vaporetto ile 30 dk" },
+      { name: "Burano", lat: 45.4860, lng: 12.4170, type: "attraction", desc: "🌈 Renkli evler adası — vaporetto ile 45 dk" },
+    ];
+
+    const icons = {
+      biennale: L.divIcon({ html: '🎨', className: 'marker-icon', iconSize: [30, 30] }),
+      attraction: L.divIcon({ html: '🏛️', className: 'marker-icon', iconSize: [30, 30] }),
+      restaurant: L.divIcon({ html: '🍽️', className: 'marker-icon', iconSize: [30, 30] }),
+      transport: L.divIcon({ html: '🚤', className: 'marker-icon', iconSize: [30, 30] }),
+    };
+
+    let allMarkers = [];
+    markers.forEach(m => {
+      const marker = L.marker([m.lat, m.lng], { icon: icons[m.type] })
+        .bindPopup(`<b>${m.name}</b><br>${m.desc}`)
+        .addTo(map);
+      allMarkers.push({ ...marker, type: m.type });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        allMarkers.forEach((m, i) => {
+          if (filter === 'all' || markers[i].type === filter) {
+            map.addLayer(m);
+          } else {
+            map.removeLayer(m);
+          }
+        });
+      });
+    });
+  </script>
+  <style>
+    .marker-icon { font-size: 1.5rem; background: none; border: none; text-align: center; }
+    #map { height: 550px; border-radius: 12px; margin: 1rem 0; border: 1px solid var(--border); }
+    .leaflet-popup-content-wrapper { background: var(--card); color: var(--text); border: 1px solid var(--accent); }
+    .leaflet-popup-tip { background: var(--card); }
+  </style>
+</body>
+</html>

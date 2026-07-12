@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venedik 2026 | 15-19 Temmuz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header class="hero">
+    <div class="hero-content">
+      <h1>🇮🇹 VENEDİK 2026</h1>
+      <p class="dates">15-19 Temmuz | 4 Gece | Biennal'de 2 Gün</p>
+      <p class="subtitle">Lagünün İncisi'nde Sanat, Tarih ve Lezzet</p>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a href="index.html" class="active">🏠 Ana Sayfa</a>
+    <a href="itinerary.html">📅 Plan</a>
+    <a href="places.html">🍽️ Mekanlar</a>
+    <a href="map.html">🗺️ Harita</a>
+    <a href="budget.html">💰 Bütçe</a>
+    <a href="packing.html">🎒 Bavul</a>
+    <a href="tips.html">💡 İpuçları</a>
+  </nav>
+
+  <main class="container">
+    <section class="vibe-section">
+      <h2>🌟 Venedik Nasıl Bir Şehir?</h2>
+      <div class="vibe-content">
+        <p class="vibe-description">117 adacık üzerine kurulu, 400'den fazla köprüyle birbirine bağlı <strong>Su Üstündeki Şehir</strong>. Arabaların olmadığı, her yerin yürüyerek veya kanallardan tekneyle gezildiği eşsiz bir yer. Rönesans'ın kalbi, ticaret yollarının kesişme noktası, dünyanın en romantik şehri. Temmuz'da biennal'ün büyüsüyle birleşince...</p>
+        
+        <div class="vibe-grid">
+          <div class="vibe-card">
+            <span class="vibe-icon">🎨</span>
+            <h3>Biennale Arte 2026</h3>
+            <p>61. Uluslararası Sanat Sergisi — "In Minor Keys". Giardini + Arsenale'de 99 ülke pavyonu</p>
+          </div>
+          <div class="vibe-card">
+            <span class="vibe-icon">🚤</span>
+            <h3>Ulaşım</h3>
+            <p>Araba yok! Vaporetto (su otobüsü), gondol ve yürüyüş. Her yer suyla bağlı</p>
+          </div>
+          <div class="vibe-card">
+            <span class="vibe-icon">🍷</span>
+            <h3>Cicchetti Kültürü</h3>
+            <p>Venedik'in tapas'ı: küçük ekmek üstü atıştırmalıklar, bir kadeh "ombra" (yerel şarap) eşliğinde</p>
+          </div>
+          <div class="vibe-card">
+            <span class="vibe-icon">🏛️</span>
+            <h3>San Marco & Ötesi</h3>
+            <p>Bin yıllık tarih, gotik saraylar, gizli avlular, daracık sokaklarda kaybolma keyfi</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>📋 Seyahat Özeti</h2>
+      <div class="trip-overview">
+        <div class="overview-item">
+          <span class="overview-icon">📅</span>
+          <div>
+            <strong>Tarih</strong>
+            <p>15-19 Temmuz 2026 (Çar-Paz)</p>
+          </div>
+        </div>
+        <div class="overview-item">
+          <span class="overview-icon">✈️</span>
+          <div>
+            <strong>Uçuş</strong>
+            <p>Düsseldorf (DUS) → Venedik Marco Polo (VCE)</p>
+          </div>
+        </div>
+        <div class="overview-item">
+          <span class="overview-icon">🎨</span>
+          <div>
+            <strong>Biennale</strong>
+            <p>16-17 Temmuz (2 tam gün) — Giardini + Arsenale</p>
+          </div>
+        </div>
+        <div class="overview-item">
+          <span class="overview-icon">🏨</span>
+          <div>
+            <strong>Konaklama</strong>
+            <p>4 gece — Castello / Dorsoduro (Biennale yakın)</p>
+          </div>
+        </div>
+        <div class="overview-item">
+          <span class="overview-icon">💰</span>
+          <div>
+            <strong>Tahmini Bütçe</strong>
+            <p>~1.200-1.800 € (uçak + otel + yeme-içme + Biennale)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🌤️ Temmuz'da Venedik</h2>
+      <div class="weather-info">
+        <div class="weather-card">
+          <span class="weather-temp">28-32°C</span>
+          <span class="weather-label">Sıcaklık</span>
+        </div>
+        <div class="weather-card">
+          <span class="weather-temp">☀️</span>
+          <span class="weather-label">Güneşli / Sıcak</span>
+        </div>
+        <div class="weather-card">
+          <span class="weather-temp">🌅 ~20:50</span>
+          <span class="weather-label">Gün Batımı</span>
+        </div>
+        <div class="weather-card">
+          <span class="weather-temp">💧</span>
+          <span class="weather-label">Nemli ama esintili</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>📍 Hızlı Bilgiler</h2>
+      <div class="quick-info">
+        <div class="info-row"><span>🚤 Vaporetto tek biniş</span><span>€9.50</span></div>
+        <div class="info-row"><span>🎫 Vaporetto 48h kart</span><span>€35</span></div>
+        <div class="info-row"><span>🚤 Alilaguna (Havalimanı → Şehir)</span><span>€15</span></div>
+        <div class="info-row"><span>🛶 Gondol (30 dk)</span><span>€90 (gece €110)</span></div>
+        <div class="info-row"><span>🎨 Biennale full bilet</span><span>€30</span></div>
+        <div class="info-row"><span>🎨 Biennale indirimli (26 yaş altı)</span><span>€16</span></div>
+        <div class="info-row"><span>🏛️ San Marco Bazilikası</span><span>€6</span></div>
+        <div class="info-row"><span>👑 Palazzo Ducale</span><span>€30</span></div>
+        <div class="info-row"><span>💰 Turist vergisi (gecelik)</span><span>€5-7</span></div>
+      </div>
+    </section>
+
+    <section class="section highlight-box">
+      <h2>⚠️ Önemli Uyarılar</h2>
+      <ul>
+        <li><strong>Biennale biletleri online alınmalı</strong> — gişe yok! labiennale.org</li>
+        <li><strong>Temmuz'da sıcak ve nemli</strong> — hafif giyinin, su taşıyın, yanınızda şapka bulunsun</li>
+        <li><strong>Turist vergisi</strong> — konaklama sırasında ayrıca ödeniyor, nakit bulundurun</li>
+        <li><strong>Gondol fiyatları sabit</strong> — pazarlık yok, resmi tarife €90/30dk</li>
+        <li><strong>Restoranlar turistik bölgelerde pahalı</strong> — Cannaregio ve Dorsoduro daha hesaplı</li>
+        <li><strong>Su basması (acqua alta)</strong> — Temmuz'da nadir ama olabilir, yedek plan yapın</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>🇮🇹 Venedik 2026 | 15-19 Temmuz | ✨ Biennale Arte 2026</p>
+    <p>Made with ❤️ for the perfect Venice escape</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

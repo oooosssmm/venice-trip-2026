@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍽️ Mekanlar | Venedik 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>🍽️ MEKANLAR</h1>
+      <p class="dates">Restoranlar, Bacari, Kafeler & Barlar</p>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a href="index.html">🏠 Ana Sayfa</a>
+    <a href="itinerary.html">📅 Plan</a>
+    <a href="places.html" class="active">🍽️ Mekanlar</a>
+    <a href="map.html">🗺️ Harita</a>
+    <a href="budget.html">💰 Bütçe</a>
+    <a href="packing.html">🎒 Bavul</a>
+    <a href="tips.html">💡 İpuçları</a>
+  </nav>
+
+  <main class="container">
+    <div class="places-header">
+      <button class="filter-btn active" data-filter="all">🗺️ Tümü</button>
+      <button class="filter-btn" data-filter="restoran">🍝 Restoran</button>
+      <button class="filter-btn" data-filter="bacaro">🍷 Bacaro</button>
+      <button class="filter-btn" data-filter="kafe">☕ Kafe</button>
+      <button class="filter-btn" data-filter="cicchetti">🥪 Cicchetti</button>
+      <button class="filter-btn" data-filter="ekonomik">💰 Ekonomik</button>
+      <button class="filter-btn" data-filter="lüks">💎 Lüks</button>
+    </div>
+
+    <div id="places-list"></div>
+  </main>
+
+  <footer>
+    <p>🇮🇹 Venedik 2026 | 15-19 Temmuz</p>
+  </footer>
+
+  <script>
+    const places = [
+      { name: "Osteria Fanal del Codega", desc: "Deniz mahsullü makarna, lagün balığı. Tripadvisor 4.8 (5.100 yorum)", tags: ["restoran", "lüks"], price: "€€€", area: "San Marco" },
+      { name: "Bacaro Quebrado", desc: "Modern cicchetti, şarap eşleştirme. Tripadvisor 4.8 (3.900 yorum)", tags: ["restoran", "bacaro", "cicchetti"], price: "€€", area: "San Marco" },
+      { name: "Antiche Carampane", desc: "Geleneksel Venedik mutfağı. Deniz mahsullü, samimi atmosfer", tags: ["restoran", "lüks"], price: "€€€", area: "San Polo" },
+      { name: "Osteria alle Testiere", desc: "Deniz mahsullü, günlük menü. Şehrin en iyi balık restoranlarından", tags: ["restoran", "lüks"], price: "€€€", area: "Castello" },
+      { name: "Cantine del Vino già Schiavi", desc: "Klasik cicchetti bar. 2. el şarap dükkanı + cicchetti. Çok otantik", tags: ["bacaro", "cicchetti", "ekonomik"], price: "€", area: "Dorsoduro" },
+      { name: "Osteria al Squero", desc: "Gondol atölyesi manzaralı cicchetti barı. En iyi fotoğraf noktalarından", tags: ["bacaro", "cicchetti", "ekonomik"], price: "€", area: "Dorsoduro" },
+      { name: "Caffè Florian", desc: "1720'den beri açık tarihi kafe. San Marco Meydanı'nda. Pahalı ama ikonik", tags: ["kafe", "lüks"], price: "€€€€", area: "San Marco" },
+      { name: "Caffè del Vagone", desc: "Yerel pastane, iyi kahve, uygun fiyatlı kahvaltı", tags: ["kafe", "ekonomik"], price: "€", area: "Santa Croce" },
+      { name: "Pizzeria L'Angelo", desc: "Venedik usulü ev yapımı pizza. Uygun fiyatlı", tags: ["restoran", "ekonomik"], price: "€", area: "Cannaregio" },
+      { name: "Gio's Restaurant & Terrace", desc: "Terasta yemek, Grand Canal manzarası. Tripadvisor 4.7", tags: ["restoran", "lüks"], price: "€€€", area: "San Marco" },
+      { name: "Al Redentore", desc: "Giudecca adasında yerel restoran. Biennale'den sonra kaçış", tags: ["restoran"], price: "€€", area: "Giudecca" },
+      { name: "Trattoria alla Madonna", desc: "Rialto yakınında geleneksel Venedik lokantası. 1950'den beri", tags: ["restoran", "ekonomik"], price: "€€", area: "Rialto" },
+      { name: "Bar Alla Toletta", desc: "Öğrenci bacaro'su, uygun fiyatlı cicchetti. Yerel atmosfer", tags: ["bacaro", "cicchetti", "ekonomik"], price: "€", area: "Dorsoduro" },
+      { name: "Enoteca Mascareta", desc: "Şarap barı, şarküteri tabakları. Romantik atmosfer", tags: ["bacaro", "lüks"], price: "€€€", area: "Castello" },
+      { name: "Harry's Bar", desc: "Ernest Hemingway'in mekanı. Bellini kokteyli burada icat edildi. Pahalı", tags: ["bar", "lüks"], price: "€€€€", area: "San Marco" },
+      { name: "Gelateria il Doge", desc: "Venedik'in en iyi dondurmacısı. Fıstıklı ve çikolatalı favori", tags: ["kafe", "ekonomik"], price: "€", area: "Dorsoduro" },
+      { name: "I Tre Mercanti", desc: "Tiramisu uzmanı. 5 çeşit tiramisu. Mutlaka dene", tags: ["kafe", "ekonomik"], price: "€", area: "San Polo" },
+      { name: "Ristorante Da Ivo", desc: "Lüks Venedik mutfağı. George Clooney'nin favorisi", tags: ["restoran", "lüks"], price: "€€€€", area: "San Marco" },
+    ];
+
+    const allTags = [...new Set(places.flatMap(p => p.tags))];
+    let activeFilter = 'all';
+
+    function renderPlaces(filter) {
+      const list = document.getElementById('places-list');
+      const filtered = filter === 'all' ? places : places.filter(p => p.tags.includes(filter));
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<p style="color: var(--text-dim);">Bu kategoride mekan bulunamadı.</p>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => `
+        <div class="place-card">
+          <div class="place-icon">${p.tags.includes('restoran') ? '🍝' : p.tags.includes('bacaro') ? '🍷' : p.tags.includes('kafe') ? '☕' : p.tags.includes('cicchetti') ? '🥪' : '🍽️'}</div>
+          <div class="place-info">
+            <div class="place-name">${p.name}</div>
+            <div class="place-desc">${p.desc}</div>
+            <div class="place-tags">
+              <span class="place-tag">${p.area}</span>
+              <span class="place-tag price">${p.price}</span>
+              ${p.tags.slice(0, 3).map(t => `<span class="place-tag">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderPlaces(activeFilter);
+      });
+    });
+
+    renderPlaces('all');
+  </script>
+</body>
+</html>
